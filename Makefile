@@ -1,0 +1,29 @@
+PYTHON ?= python3
+export PYTHONPATH := src
+
+.PHONY: install lint test eval demo dashboard verify quickstart
+
+install:
+	$(PYTHON) -m pip install -e ".[dev]"
+
+lint:
+	$(PYTHON) -m ruff check .
+	$(PYTHON) -m ruff format --check .
+	$(PYTHON) -m mypy src
+
+test: lint
+	$(PYTHON) -m pytest
+
+eval:
+	KEV_TRIAGE_MODEL=mock $(PYTHON) -m kev_triage eval --split test
+
+demo:
+	KEV_TRIAGE_MODEL=mock $(PYTHON) -m kev_triage demo --model mock
+
+verify:
+	$(PYTHON) -m kev_triage verify
+
+dashboard:
+	KEV_TRIAGE_MODEL=mock $(PYTHON) -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8731 --server.headless true
+
+quickstart: install demo

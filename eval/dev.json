@@ -1,0 +1,214 @@
+{
+  "split": "dev",
+  "description": "Pairs used while the version comparator was written. Not the reported score.",
+  "cases": [
+    {
+      "id": "D01",
+      "asset_id": "it-openssl",
+      "cve_id": "CVE-2014-0160",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "OpenSSL 1.0.1 up to but not including 1.0.1g; asset is 1.0.1f. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D02",
+      "asset_id": "it-tomcat",
+      "cve_id": "CVE-2021-44228",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "Log4j component 2.14.1 is inside 2.13.0 up to but not including 2.15.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D03",
+      "asset_id": "it-tomcat",
+      "cve_id": "CVE-2021-45046",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "Log4j component 2.14.1 is inside 2.13.0 up to but not including 2.16.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D04",
+      "asset_id": "it-ws",
+      "cve_id": "CVE-2023-4863",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "Chrome component before 116.0.5845.187; asset Chrome is 114.0.5735.198. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D05",
+      "asset_id": "it-ws",
+      "cve_id": "CVE-2023-23397",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "Office component exact version 2019. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D06",
+      "asset_id": "it-ivanti",
+      "cve_id": "CVE-2024-21887",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "connect_secure exact version 22.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+    },
+    {
+      "id": "D07",
+      "asset_id": "it-ivanti",
+      "cve_id": "CVE-2023-46805",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "connect_secure exact version 22.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+    },
+    {
+      "id": "D08",
+      "asset_id": "it-bigip",
+      "cve_id": "CVE-2022-1388",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "LTM 15.1.0 up to but not including 15.1.5.1; asset is 15.1.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+    },
+    {
+      "id": "D09",
+      "asset_id": "it-dc",
+      "cve_id": "CVE-2021-34527",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "windows_server_2019 before build 10.0.17763.2029; asset build is 10.0.17763.1500. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D10",
+      "asset_id": "it-dc",
+      "cve_id": "CVE-2022-30190",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "windows_server_2019 before build 10.0.17763.3046; asset build is 10.0.17763.1500. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D11",
+      "asset_id": "it-sql",
+      "cve_id": "CVE-2020-0618",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "sql_server exact version 2016. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D12",
+      "asset_id": "it-exchange",
+      "cve_id": "CVE-2021-34473",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "exchange_server exact version 2019. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+    },
+    {
+      "id": "D13",
+      "asset_id": "it-fortios",
+      "cve_id": "CVE-2023-27997",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "fortios 7.2.0 through 7.2.4 inclusive; asset is 7.2.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+    },
+    {
+      "id": "D14",
+      "asset_id": "it-vcenter",
+      "cve_id": "CVE-2021-21985",
+      "expected_match": true,
+      "expected_priority": "high",
+      "rationale": "vcenter_server exact version 7.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+    },
+    {
+      "id": "D15",
+      "asset_id": "ot-scadabr",
+      "cve_id": "CVE-2021-26829",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "scadabr through 1.12.4 inclusive. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+    },
+    {
+      "id": "D16",
+      "asset_id": "ot-panel-win7",
+      "cve_id": "CVE-2017-0144",
+      "expected_match": true,
+      "expected_priority": "critical",
+      "rationale": "SMBv1 component server_message_block exact 1.0. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+    },
+    {
+      "id": "D17",
+      "asset_id": "it-ws",
+      "cve_id": "CVE-2024-21413",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "CVE-2024-21413 names office_2019, office_2016, and 365_apps. The workstation component is microsoft:office. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D18",
+      "asset_id": "it-fortios",
+      "cve_id": "CVE-2022-42475",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "The 7.2 FortiOS row ends before 7.2.3. Asset 7.2.4 is outside it. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D19",
+      "asset_id": "it-tomcat",
+      "cve_id": "CVE-2024-38475",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "Apache HTTP Server, not Tomcat. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D20",
+      "asset_id": "ot-s71500-util",
+      "cve_id": "CVE-2019-10929",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "No cpeMatch for simatic_s7-1500_cpu_1518-4_firmware. The generic simatic_s7-1500 product is a different token. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D21",
+      "asset_id": "ot-modicon",
+      "cve_id": "CVE-2018-7841",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "U.motion Builder exact 1.3.4, not the M340 CPU firmware. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D22",
+      "asset_id": "it-esxi",
+      "cve_id": "CVE-2024-38812",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "vCenter Server, not esxi. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D23",
+      "asset_id": "it-openssl",
+      "cve_id": "CVE-2026-123158",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "OpenSSH, not openssl. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D24",
+      "asset_id": "ot-pi",
+      "cve_id": "CVE-2020-10644",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "Ignition Gateway, not pi_server. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D25",
+      "asset_id": "it-sql",
+      "cve_id": "CVE-2019-0708",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "Windows 7 / Server 2008, not sql_server. CPE vendor/product/version does not meet this asset."
+    },
+    {
+      "id": "D26",
+      "asset_id": "ot-ews-studio",
+      "cve_id": "CVE-2020-12029",
+      "expected_match": false,
+      "expected_priority": null,
+      "rationale": "FactoryTalk View, not studio_5000_logix_designer. CPE vendor/product/version does not meet this asset."
+    }
+  ]
+}
