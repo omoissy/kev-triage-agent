@@ -22,7 +22,7 @@ make dashboard
 
 ## What a run produces
 
-The committed SBOM is **Riverside Maltings**, a fictional plant: 16 OT assets (PLCs, HMIs, SCADA, a DCS, a historian, an engineering workstation) and 16 IT assets. On the pinned sample the mock run reports 51 findings: 36 critical, 10 high, 5 medium. One asset, the patched S7-1500 twin, has no match.
+The committed SBOM is **Riverside Maltings**, a fictional plant: 16 OT assets (PLCs, HMIs, SCADA, a DCS, a historian, an engineering workstation) and 16 IT assets. On the pinned sample the mock run reports 51 findings: 36 critical, 10 high, 5 medium ([`results/demo_summary.txt`](results/demo_summary.txt)). One asset, the patched S7-1500 twin, has no match.
 
 ![Overview](docs/images/overview.png)
 
@@ -90,6 +90,8 @@ Bedrock uses `anthropic.claude-3-5-haiku-20241022-v1:0` in `us-east-1`. The id h
 
 `make eval` scores the 50-case test split. Match labels follow the CPE rule in `src/kev_triage/cpe.py`. Priority labels follow `eval/RUBRIC.md`, which is not the scoring formula. A 26-case dev split was available while the version comparator was written. Weights were not adjusted to lift priority accuracy on either split. Dev priority accuracy is lower than test.
 
+The table below is [`results/eval.json`](results/eval.json), written by `make results` from the pinned sample in mock mode. `tests/test_prompt_and_results.py` re-runs both splits and the demo and fails if the committed files drift.
+
 Metrics are on the labeled pairs only. A pair the file does not label is ignored, so precision is not "every CVE in the sample."
 
 | Split | Cases | Match / non-match | Precision | Recall | F1 | Priority accuracy |
@@ -145,6 +147,7 @@ NVD rows in the sample keep only vulnerable CPE matches whose vendor is on the a
 ```bash
 make test     # ruff, mypy, pytest, coverage gate at 80%
 make eval     # test split
+make results  # rewrite results/eval.json and results/demo_summary.txt
 make demo     # mock mode, offline
 ```
 
@@ -157,6 +160,7 @@ Pre-commit runs ruff. CI is `.github/workflows/ci.yml` on Python 3.11 and 3.12.
 - Do not change a safety PLC, DCS, or HMI from a brief. The OT briefs say that on purpose.
 - Do not point the tool at systems you do not own or operate.
 - Briefs are not exploit write-ups. The prompt forbids payloads, proof-of-concept steps, and scan commands.
+- Free text from the KEV and NVD feeds (names, descriptions, required actions, match reasons) goes to the model inside a delimited `<untrusted_feed_text>` block, marked as data and not instructions, with `<` and `>` escaped so feed text cannot close the block. This lowers the risk of prompt injection through a feed record; it does not remove it.
 - CPE matching compares vendor, product, and version only. Update, edition, and `sw_edition` are ignored, and `AND` configuration nodes are treated as a bag of vulnerable CPEs. Both miss and over-match real applicability in edge cases.
 - Some NVD rows use version `*` or `-` with no range (FactoryTalk View, the Modicon CPU, Zerologon on Server 2019). Every version of that product then matches. The brief says when that happened. Confirm the vendor advisory before calling a later build safe.
 - Several OT records in the sample are old, because those are the public CPE configurations for that product (PI Server 2009, Experion 2014). Age is not a severity.

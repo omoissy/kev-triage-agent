@@ -1,0 +1,800 @@
+[
+  {
+    "split": "dev",
+    "cases": 26,
+    "positives": 16,
+    "negatives": 10,
+    "true_positive": 16,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "priority_accuracy": 0.4375,
+    "priority_scored": 16,
+    "priority_correct": 7,
+    "priority_accuracy_strict": 0.4375,
+    "results": [
+      {
+        "id": "D01",
+        "asset_id": "it-openssl",
+        "cve_id": "CVE-2014-0160",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "OpenSSL 1.0.1 up to but not including 1.0.1g; asset is 1.0.1f. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D02",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2021-44228",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "Log4j component 2.14.1 is inside 2.13.0 up to but not including 2.15.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D03",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2021-45046",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "Log4j component 2.14.1 is inside 2.13.0 up to but not including 2.16.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D04",
+        "asset_id": "it-ws",
+        "cve_id": "CVE-2023-4863",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "Chrome component before 116.0.5845.187; asset Chrome is 114.0.5735.198. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D05",
+        "asset_id": "it-ws",
+        "cve_id": "CVE-2023-23397",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "Office component exact version 2019. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D06",
+        "asset_id": "it-ivanti",
+        "cve_id": "CVE-2024-21887",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "connect_secure exact version 22.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "D07",
+        "asset_id": "it-ivanti",
+        "cve_id": "CVE-2023-46805",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "connect_secure exact version 22.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "D08",
+        "asset_id": "it-bigip",
+        "cve_id": "CVE-2022-1388",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "LTM 15.1.0 up to but not including 15.1.5.1; asset is 15.1.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "D09",
+        "asset_id": "it-dc",
+        "cve_id": "CVE-2021-34527",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "windows_server_2019 before build 10.0.17763.2029; asset build is 10.0.17763.1500. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D10",
+        "asset_id": "it-dc",
+        "cve_id": "CVE-2022-30190",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "windows_server_2019 before build 10.0.17763.3046; asset build is 10.0.17763.1500. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D11",
+        "asset_id": "it-sql",
+        "cve_id": "CVE-2020-0618",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "sql_server exact version 2016. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D12",
+        "asset_id": "it-exchange",
+        "cve_id": "CVE-2021-34473",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "exchange_server exact version 2019. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "D13",
+        "asset_id": "it-fortios",
+        "cve_id": "CVE-2023-27997",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "fortios 7.2.0 through 7.2.4 inclusive; asset is 7.2.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "D14",
+        "asset_id": "it-vcenter",
+        "cve_id": "CVE-2021-21985",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "vcenter_server exact version 7.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "D15",
+        "asset_id": "ot-scadabr",
+        "cve_id": "CVE-2021-26829",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "high",
+        "rationale": "scadabr through 1.12.4 inclusive. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "D16",
+        "asset_id": "ot-panel-win7",
+        "cve_id": "CVE-2017-0144",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "SMBv1 component server_message_block exact 1.0. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "D17",
+        "asset_id": "it-ws",
+        "cve_id": "CVE-2024-21413",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2024-21413 names office_2019, office_2016, and 365_apps. The workstation component is microsoft:office. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D18",
+        "asset_id": "it-fortios",
+        "cve_id": "CVE-2022-42475",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "The 7.2 FortiOS row ends before 7.2.3. Asset 7.2.4 is outside it. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D19",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2024-38475",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Apache HTTP Server, not Tomcat. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D20",
+        "asset_id": "ot-s71500-util",
+        "cve_id": "CVE-2019-10929",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "No cpeMatch for simatic_s7-1500_cpu_1518-4_firmware. The generic simatic_s7-1500 product is a different token. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D21",
+        "asset_id": "ot-modicon",
+        "cve_id": "CVE-2018-7841",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "U.motion Builder exact 1.3.4, not the M340 CPU firmware. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D22",
+        "asset_id": "it-esxi",
+        "cve_id": "CVE-2024-38812",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "vCenter Server, not esxi. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D23",
+        "asset_id": "it-openssl",
+        "cve_id": "CVE-2026-123158",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "OpenSSH, not openssl. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D24",
+        "asset_id": "ot-pi",
+        "cve_id": "CVE-2020-10644",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Ignition Gateway, not pi_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D25",
+        "asset_id": "it-sql",
+        "cve_id": "CVE-2019-0708",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Windows 7 / Server 2008, not sql_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "D26",
+        "asset_id": "ot-ews-studio",
+        "cve_id": "CVE-2020-12029",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "FactoryTalk View, not studio_5000_logix_designer. CPE vendor/product/version does not meet this asset."
+      }
+    ]
+  },
+  {
+    "split": "test",
+    "cases": 50,
+    "positives": 25,
+    "negatives": 25,
+    "true_positive": 25,
+    "false_positive": 0,
+    "false_negative": 0,
+    "true_negative": 25,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "priority_accuracy": 0.68,
+    "priority_scored": 25,
+    "priority_correct": 17,
+    "priority_accuracy_strict": 0.68,
+    "results": [
+      {
+        "id": "T01",
+        "asset_id": "ot-s71500-pack",
+        "cve_id": "CVE-2022-38465",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD siemens:simatic_s7-1500_cpu_1518-4_firmware before 2.9.2; asset firmware is 2.8.3. Not in KEV. Rubric clause 5: not KEV, safety high or severe, CVSS >= 8, not isolated."
+      },
+      {
+        "id": "T02",
+        "asset_id": "ot-cp1543",
+        "cve_id": "CVE-2016-8562",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "high",
+        "rationale": "NVD simatic_cp_1543-1_firmware before 2.0.28; asset is 2.0.14. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "T03",
+        "asset_id": "ot-wincc",
+        "cve_id": "CVE-2019-10929",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "low",
+        "predicted_priority": "medium",
+        "rationale": "NVD simatic_wincc_open_architecture through 3.15 inclusive; asset is 3.15. Not in KEV. Rubric clause 7: below the medium thresholds."
+      },
+      {
+        "id": "T04",
+        "asset_id": "ot-unitronics",
+        "cve_id": "CVE-2023-6448",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD vision1210_firmware before 12.38; asset is 9.8.0. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "T05",
+        "asset_id": "ot-vtscada",
+        "cve_id": "CVE-2016-4523",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD vtscada from 8.0.05 before 11.2.02; asset is 11.2.01. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "T06",
+        "asset_id": "ot-scadabr",
+        "cve_id": "CVE-2021-26828",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD scadabr through 1.12.4 inclusive; asset is 1.12.4. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "T07",
+        "asset_id": "ot-ignition",
+        "cve_id": "CVE-2020-10644",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "medium",
+        "predicted_priority": "medium",
+        "rationale": "NVD ignition_gateway 8.0 up to but not including 8.0.10; asset is 8.0.8. Not in KEV. Rubric clause 6: CVSS >= 7, or EPSS >= 0.05, or external exposure."
+      },
+      {
+        "id": "T08",
+        "asset_id": "ot-ftview",
+        "cve_id": "CVE-2020-12029",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "medium",
+        "rationale": "NVD factorytalk_view version '-' with no range, so every version matches. Not in KEV. Rubric clause 4: not KEV, CVSS >= 9, EPSS >= 0.1, corporate or external."
+      },
+      {
+        "id": "T09",
+        "asset_id": "ot-ews-studio",
+        "cve_id": "CVE-2021-22681",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "NVD studio_5000_logix_designer from 21.0 with no end; asset is 33.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "T10",
+        "asset_id": "ot-controllogix",
+        "cve_id": "CVE-2022-1161",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD controllogix_5580_firmware version '*' with no range. Not the EN2T module. Not in KEV. Rubric clause 5: not KEV, safety high or severe, CVSS >= 8, not isolated."
+      },
+      {
+        "id": "T11",
+        "asset_id": "ot-en2t",
+        "cve_id": "CVE-2023-3595",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD 1756-en2t_series_c_firmware version '-' with no range. Not in KEV. Rubric clause 5: not KEV, safety high or severe, CVSS >= 8, not isolated."
+      },
+      {
+        "id": "T12",
+        "asset_id": "ot-modicon",
+        "cve_id": "CVE-2018-7241",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD modicon_m340_bmxp3420302_firmware version '-' with no range. Not in KEV. Rubric clause 5: not KEV, safety high or severe, CVSS >= 8, not isolated."
+      },
+      {
+        "id": "T13",
+        "asset_id": "ot-experion",
+        "cve_id": "CVE-2014-9187",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD experion_process_knowledge_system r400 up to but not including r400.6; asset is r400.5. Not in KEV. Rubric clause 5: not KEV, safety high or severe, CVSS >= 8, not isolated."
+      },
+      {
+        "id": "T14",
+        "asset_id": "ot-pi",
+        "cve_id": "CVE-2009-0209",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "low",
+        "predicted_priority": "medium",
+        "rationale": "NVD pi_server through 3.4.375.99 inclusive, and an exact 3.4.370 row. Not in KEV. Rubric clause 7: below the medium thresholds."
+      },
+      {
+        "id": "T15",
+        "asset_id": "ot-panel-win7",
+        "cve_id": "CVE-2019-0708",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD windows_7 version '-' (any). The panel CPE is windows_7. In KEV. Rubric clause 1: KEV, safety high or severe, exposure not isolated."
+      },
+      {
+        "id": "T16",
+        "asset_id": "it-dc",
+        "cve_id": "CVE-2020-1472",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "NVD windows_server_2019 version '-' (any build). In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "T17",
+        "asset_id": "it-exchange",
+        "cve_id": "CVE-2021-26855",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD exchange_server exact version 2019. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T18",
+        "asset_id": "it-sharepoint",
+        "cve_id": "CVE-2025-53770",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "NVD sharepoint_server exact version 2019. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "T19",
+        "asset_id": "it-fortios",
+        "cve_id": "CVE-2024-21762",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD fortios 7.2.0 up to but not including 7.2.7; asset is 7.2.4. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T20",
+        "asset_id": "it-iosxe",
+        "cve_id": "CVE-2023-20198",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD ios_xe 17.9 up to but not including 17.9.4a; asset is 17.9.3. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T21",
+        "asset_id": "it-panos",
+        "cve_id": "CVE-2024-3400",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD pan-os lists exact version 10.2.3. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T22",
+        "asset_id": "it-netscaler",
+        "cve_id": "CVE-2023-4966",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD netscaler_application_delivery_controller 13.1 up to but not including 13.1-37.164; asset is 13.1-37.100. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T23",
+        "asset_id": "it-moveit",
+        "cve_id": "CVE-2023-34362",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "critical",
+        "predicted_priority": "critical",
+        "rationale": "NVD moveit_transfer 2023.0.0 up to but not including 2023.0.2; asset is 2023.0.1. In KEV. Rubric clause 2: KEV, external exposure, criticality high or critical."
+      },
+      {
+        "id": "T24",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2020-1938",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "critical",
+        "rationale": "NVD tomcat 9.0.0 up to but not including 9.0.31; asset is 9.0.30. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "T25",
+        "asset_id": "it-esxi",
+        "cve_id": "CVE-2025-22224",
+        "expected_match": true,
+        "predicted_match": true,
+        "expected_priority": "high",
+        "predicted_priority": "high",
+        "rationale": "NVD esxi exact version 8.0. In KEV. Rubric clause 3: KEV, and neither critical clause applies."
+      },
+      {
+        "id": "T26",
+        "asset_id": "ot-s71500-util",
+        "cve_id": "CVE-2022-38465",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Same CPU as the packaging PLC, but firmware 2.9.2 is the exclusive end of the NVD range. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T27",
+        "asset_id": "ot-s71500-pack",
+        "cve_id": "CVE-2020-15782",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2020-15782 names siemens:s7-1500_cpu_firmware, not simatic_s7-1500_cpu_1518-4_firmware. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T28",
+        "asset_id": "ot-ignition",
+        "cve_id": "CVE-2021-3129",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2021-3129 is facade:ignition (Laravel). The asset is inductiveautomation:ignition_gateway. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T29",
+        "asset_id": "ot-ignition",
+        "cve_id": "CVE-2015-0976",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2015-0976 is inductiveautomation:ignition exact 7.7.2, not ignition_gateway 8.0.8. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T30",
+        "asset_id": "ot-controllogix",
+        "cve_id": "CVE-2023-3595",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2023-3595 is the 1756-EN2T module, not controllogix_5580_firmware. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T31",
+        "asset_id": "ot-en2t",
+        "cve_id": "CVE-2022-1161",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2022-1161 is the ControlLogix CPU firmware, not the EN2T module. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T32",
+        "asset_id": "ot-wincc",
+        "cve_id": "CVE-2022-33139",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2022-33139 names siemens:wincc_open_architecture 3.16/3.17/3.18, not simatic_wincc_open_architecture 3.15. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T33",
+        "asset_id": "ot-ftview",
+        "cve_id": "CVE-2021-22681",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2021-22681 names Studio 5000 and RSLogix, not factorytalk_view. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T34",
+        "asset_id": "ot-panel-win7",
+        "cve_id": "CVE-2020-1472",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Zerologon names windows_server_2019, not windows_7. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T35",
+        "asset_id": "it-dc",
+        "cve_id": "CVE-2019-0708",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "BlueKeep names windows_7 and windows_server_2008, not windows_server_2019. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T36",
+        "asset_id": "it-dc",
+        "cve_id": "CVE-2017-0144",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "EternalBlue in this excerpt is microsoft:server_message_block 1.0. The domain controller has no SMBv1 component. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T37",
+        "asset_id": "it-exchange",
+        "cve_id": "CVE-2023-29357",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "SharePoint Server, not exchange_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T38",
+        "asset_id": "it-sharepoint",
+        "cve_id": "CVE-2021-26855",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Exchange Server, not sharepoint_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T39",
+        "asset_id": "it-sql",
+        "cve_id": "CVE-2021-26855",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Exchange Server, not sql_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T40",
+        "asset_id": "it-fortios",
+        "cve_id": "CVE-2026-104286",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "FortiMail, not fortios. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T41",
+        "asset_id": "it-fortios",
+        "cve_id": "CVE-2024-55591",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "CVE-2024-55591 is FortiOS 7.0.0 up to but not including 7.0.17. The asset is 7.2.4. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T42",
+        "asset_id": "it-iosxe",
+        "cve_id": "CVE-2024-21762",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "FortiOS, not ios_xe. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T43",
+        "asset_id": "it-panos",
+        "cve_id": "CVE-2024-38475",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Apache HTTP Server, not pan-os. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T44",
+        "asset_id": "it-bigip",
+        "cve_id": "CVE-2026-94127",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "BIG-IP APM 17.x, not local traffic manager 15.1.4. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T45",
+        "asset_id": "it-bigip",
+        "cve_id": "CVE-2020-5902",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "The 15.1 LTM row ends before 15.1.0.4. Asset 15.1.4 is outside that range. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T46",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2017-5638",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Apache Struts, not Tomcat or the Log4j component. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T47",
+        "asset_id": "it-tomcat",
+        "cve_id": "CVE-2017-12617",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "Tomcat 9.0 row ends before 9.0.1. Asset 9.0.30 is outside it. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T48",
+        "asset_id": "it-vcenter",
+        "cve_id": "CVE-2024-37085",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "ESXi, not vcenter_server. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T49",
+        "asset_id": "it-esxi",
+        "cve_id": "CVE-2023-20867",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "VMware Tools, not esxi. CPE vendor/product/version does not meet this asset."
+      },
+      {
+        "id": "T50",
+        "asset_id": "it-ws",
+        "cve_id": "CVE-2021-34527",
+        "expected_match": false,
+        "predicted_match": false,
+        "expected_priority": null,
+        "predicted_priority": null,
+        "rationale": "PrintNightmare's Windows 10 22H2 row ends before 10.0.19045.2251. The workstation build is 10.0.19045.5131. CPE vendor/product/version does not meet this asset."
+      }
+    ]
+  }
+]

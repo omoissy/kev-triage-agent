@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
-import re
 
 from kev_triage.llm.base import ModelError
+from kev_triage.prompts import parse_prompt
 
 
 class MockModel:
@@ -93,17 +93,7 @@ class MockModel:
 
 
 def _facts(user: str) -> dict[str, object]:
-    marker = user.find("FACTS:")
-    if marker < 0:
-        raise ModelError("mock brief prompt is missing FACTS")
-    raw = user[marker + len("FACTS:") :].strip()
     try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        match = re.search(r"\{.*\}\s*$", raw, flags=re.DOTALL)
-        if match is None:
-            raise ModelError("mock brief prompt FACTS are not JSON") from exc
-        payload = json.loads(match.group(0))
-    if not isinstance(payload, dict):
-        raise ModelError("mock brief FACTS must be an object")
-    return payload
+        return parse_prompt(user)
+    except (ValueError, json.JSONDecodeError) as exc:
+        raise ModelError("mock brief prompt FACTS are not valid") from exc
