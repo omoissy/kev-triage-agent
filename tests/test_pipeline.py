@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from kev_triage.agent import run_triage
 from kev_triage.catalog import load_catalog
 from kev_triage.cli import main
@@ -69,6 +71,18 @@ def test_model_failure_falls_back_to_the_template() -> None:
     assert findings
     assert findings[0].model.startswith("mock (fallback")
     assert "Model fallback" in findings[0].brief
+
+
+def test_run_exits_non_zero_when_every_brief_fell_back(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("kev_triage.cli.load_model", lambda name=None: _Boom())
+    args = ["run", "--out", str(tmp_path / "run.duckdb"), "--briefs", str(tmp_path / "b.md")]
+    assert main(args) == 1
+    captured = capsys.readouterr()
+    assert "fallbacks 51" in captured.out
+    assert "51 of 51 briefs fell back" in captured.err
+    assert main([*args, "--allow-fallback"]) == 0
 
 
 def test_ollama_and_bedrock_adapters_do_not_use_the_network(monkeypatch: object) -> None:

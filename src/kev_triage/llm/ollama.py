@@ -2,7 +2,7 @@
 
 Default model is ``llama3.2:3b``, the instruction-tuned 3B model published in
 the Ollama library (about 2 GB, 128K context). Swap it with
-``KEV_TRIAGE_OLLAMA_MODEL`` or ``--ollama-model``. The host defaults to
+``KEV_TRIAGE_OLLAMA_MODEL``. The host defaults to
 ``http://127.0.0.1:11434`` (``KEV_TRIAGE_OLLAMA_HOST``).
 
 Nothing in tests or ``make demo`` calls this adapter. ``make demo`` forces
