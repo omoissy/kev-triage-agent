@@ -163,7 +163,7 @@ make demo     # mock mode, offline
 | Brief text | `prompts.py`, `llm/mock.py`, `agent.py` | `results/briefs.md` |
 | Storage and report | `store.py`, `report.py` | `var/demo.duckdb`, dashboard |
 
-Pre-commit runs ruff. CI is `.github/workflows/ci.yml` on Python 3.11 and 3.12.
+Dev tool versions are pinned in `requirements-dev.txt` and installed with `-c`. Pre-commit runs the same ruff version. CI is `.github/workflows/ci.yml` on Python 3.11 and 3.12.
 
 ## Limitations and responsible use
 

@@ -4,7 +4,7 @@ export PYTHONPATH := src
 .PHONY: install lint test eval demo dashboard verify quickstart results check
 
 install:
-	$(PYTHON) -m pip install -e ".[dev]"
+	$(PYTHON) -m pip install -c requirements-dev.txt -e ".[dev]"
 
 lint:
 	$(PYTHON) -m ruff check .
