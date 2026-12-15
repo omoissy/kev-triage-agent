@@ -16,7 +16,7 @@ from kev_triage.catalog import Catalog
 from kev_triage.llm.base import LanguageModel, ModelError
 from kev_triage.llm.mock import MockModel
 from kev_triage.matching import match_asset
-from kev_triage.models import Finding, MatchResult
+from kev_triage.models import Asset, Finding, MatchResult
 from kev_triage.prompts import SYSTEM_PROMPT, user_prompt
 from kev_triage.scoring import score_match
 
@@ -56,7 +56,7 @@ def build_graph(catalog: Catalog, model: LanguageModel) -> Any:
     return graph.compile()
 
 
-def _with_brief(asset: Any, finding: Finding, model: LanguageModel) -> Finding:
+def _with_brief(asset: Asset, finding: Finding, model: LanguageModel) -> Finding:
     prompt = user_prompt(asset, finding)
     try:
         text = model.complete(system=SYSTEM_PROMPT, user=prompt)

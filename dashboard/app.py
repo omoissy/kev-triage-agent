@@ -1,22 +1,17 @@
 """Streamlit review of a mock-mode triage run.
 
-Start it after ``make demo``:
-
-    streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8731
+Start it after ``make demo`` with ``make dashboard``. It imports the installed
+``kev_triage`` package, so run ``make install`` first.
 """
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import altair as alt
+import duckdb
 import pandas as pd
 import streamlit as st
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
 
 from kev_triage.report import (
     asset_rows,
@@ -27,6 +22,8 @@ from kev_triage.report import (
     overview,
 )
 from kev_triage.store import connect
+
+ROOT = Path(__file__).resolve().parents[1]
 
 st.set_page_config(page_title="KEV triage", layout="wide", page_icon="▣")
 st.markdown(
@@ -65,7 +62,7 @@ def _priority_chart(frame: pd.DataFrame, field: str) -> alt.Chart:
         .rename_axis("priority")
         .reset_index(name="assets")
     )
-    return (
+    chart: alt.Chart = (
         alt.Chart(counts)
         .mark_bar(cornerRadiusEnd=3)
         .encode(
@@ -82,6 +79,7 @@ def _priority_chart(frame: pd.DataFrame, field: str) -> alt.Chart:
         )
         .properties(height=220)
     )
+    return chart
 
 
 def main() -> None:
@@ -116,7 +114,7 @@ def main() -> None:
         info = meta(con)
         summary = overview(con)
         assets = asset_rows(con)
-    except Exception as exc:
+    except (duckdb.Error, OSError) as exc:
         st.error(f"Could not read {path}: {exc}")
         return
 
@@ -210,7 +208,7 @@ def _assets(assets: list[dict[str, object]]) -> None:
     st.dataframe(show, use_container_width=True, hide_index=True)
 
 
-def _kev(con: object) -> None:
+def _kev(con: duckdb.DuckDBPyConnection) -> None:
     st.subheader("KEV hits")
     st.caption(
         "Findings whose CVE is in the pinned CISA catalog. KEV is a score input, not a matcher."
@@ -239,7 +237,7 @@ def _kev(con: object) -> None:
     )
 
 
-def _epss(con: object) -> None:
+def _epss(con: duckdb.DuckDBPyConnection) -> None:
     st.subheader("EPSS in the pinned sample")
     st.caption(
         "This is the allow-listed excerpt, not the full FIRST corpus. "
@@ -274,9 +272,15 @@ def _epss(con: object) -> None:
     st.dataframe(table, use_container_width=True, hide_index=True)
 
 
-def _briefs(con: object, assets: list[dict[str, object]]) -> None:
+def _count(value: object) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"expected a count, got {type(value).__name__}")
+    return value
+
+
+def _briefs(con: duckdb.DuckDBPyConnection, assets: list[dict[str, object]]) -> None:
     st.subheader("Remediation briefs")
-    choices = [str(asset["asset_id"]) for asset in assets if int(asset["finding_count"]) > 0]
+    choices = [str(asset["asset_id"]) for asset in assets if _count(asset["finding_count"]) > 0]
     if not choices:
         st.info("No briefs. Assets with zero CPE matches are not given a write-up.")
         return
@@ -287,7 +291,7 @@ def _briefs(con: object, assets: list[dict[str, object]]) -> None:
         st.divider()
 
 
-def _ot(assets: list[dict[str, object]], con: object) -> None:
+def _ot(assets: list[dict[str, object]], con: duckdb.DuckDBPyConnection) -> None:
     st.subheader("Operational technology")
     st.markdown(
         "PLCs, HMIs, SCADA, the historian, the DCS, and the engineering workstation. "

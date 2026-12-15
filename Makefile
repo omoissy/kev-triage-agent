@@ -9,7 +9,8 @@ install:
 lint:
 	$(PYTHON) -m ruff check .
 	$(PYTHON) -m ruff format --check .
-	$(PYTHON) -m mypy src
+	$(PYTHON) -m mypy src tests dashboard scripts
+	@if git grep -n -E "type: *ignore|noqa" -- '*.py'; then echo "error: remove the suppression above and fix the cause"; exit 1; fi
 
 test: lint
 	$(PYTHON) -m pytest

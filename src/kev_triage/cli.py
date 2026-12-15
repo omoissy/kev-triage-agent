@@ -9,7 +9,7 @@ from pathlib import Path
 
 from kev_triage.agent import run_triage
 from kev_triage.catalog import load_catalog
-from kev_triage.evaluate import evaluate, format_report
+from kev_triage.evaluate import SplitName, evaluate, format_report
 from kev_triage.llm import load_model
 from kev_triage.report import render_briefs
 from kev_triage.snapshot import verify_snapshot
@@ -109,12 +109,21 @@ def cmd_run(args: argparse.Namespace) -> int:
     return _run(args.model, args.out, args.briefs, allow_fallback=args.allow_fallback)
 
 
+def _splits(value: str) -> list[SplitName]:
+    if value == "dev":
+        return ["dev"]
+    if value == "test":
+        return ["test"]
+    if value == "all":
+        return ["dev", "test"]
+    raise ValueError(f"unknown split: {value!r}")
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     catalog = load_catalog()
-    splits = ["dev", "test"] if args.split == "all" else [args.split]
     reports = []
-    for split in splits:
-        report = evaluate(split, catalog)  # type: ignore[arg-type]
+    for split in _splits(args.split):
+        report = evaluate(split, catalog)
         print(format_report(report))
         print()
         reports.append(report.model_dump())
