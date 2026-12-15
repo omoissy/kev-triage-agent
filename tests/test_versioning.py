@@ -26,6 +26,9 @@ from kev_triage.versioning import VersionError, compare
         ("8.0", "8.0.1", -1),
         ("2023.0.1", "2023.0.2", -1),
         ("11.2.01", "11.2.02", -1),
+        ("8p2", "8p10", -1),
+        ("9.8p9", "9.8p10", -1),
+        ("1.0.1f", "1.0.1", 1),
     ],
 )
 def test_compare(left: str, right: str, expected: int) -> None:
