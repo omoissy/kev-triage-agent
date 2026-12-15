@@ -85,7 +85,9 @@ def test_run_exits_non_zero_when_every_brief_fell_back(
     assert main([*args, "--allow-fallback"]) == 0
 
 
-def test_ollama_and_bedrock_adapters_do_not_use_the_network(monkeypatch: object) -> None:
+def test_ollama_and_bedrock_adapters_do_not_use_the_network(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     captured: dict[str, object] = {}
 
     class _Response:
@@ -105,7 +107,7 @@ def test_ollama_and_bedrock_adapters_do_not_use_the_network(monkeypatch: object)
 
     import httpx
 
-    monkeypatch.setattr(httpx, "post", _post)  # type: ignore[attr-defined]
+    monkeypatch.setattr(httpx, "post", _post)
     text = OllamaModel(model="llama3.2:3b", host="http://127.0.0.1:11434").complete(
         system="sys", user="user"
     )

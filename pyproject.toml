@@ -45,10 +45,7 @@ line-length = 100
 src = ["src", "tests", "dashboard", "scripts"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "RUF"]
-
-[tool.ruff.lint.per-file-ignores]
-"dashboard/app.py" = ["E402"]
+select = ["E", "F", "I", "UP", "B", "BLE", "RUF"]
 
 [tool.mypy]
 python_version = "3.11"

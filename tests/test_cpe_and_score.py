@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from kev_triage.cpe import cpe_hits, describe_match
 from kev_triage.models import Asset, CpeMatch, MatchResult
 from kev_triage.scoring import (
@@ -94,9 +96,9 @@ def test_formula_weights_and_a_worked_example() -> None:
     # exploit = 0.50 + 0.20*0.5 + 0.30*0.8 = 0.84
     # impact = 0.40*1 + 0.25*1 + 0 = 0.65
     # risk = 0.60*0.84 + 0.40*0.65 = 0.764
-    assert finding.exploit == pytest_approx(0.84)
-    assert finding.impact == pytest_approx(0.65)
-    assert finding.risk == pytest_approx(0.764)
+    assert finding.exploit == pytest.approx(0.84)
+    assert finding.impact == pytest.approx(0.65)
+    assert finding.risk == pytest.approx(0.764)
     assert finding.priority == "critical"
 
 
@@ -139,9 +141,3 @@ def test_missing_scores_use_the_documented_defaults() -> None:
     assert finding.epss_imputed and finding.cvss_imputed
     assert finding.epss_used == 0.05
     assert finding.cvss_used == 5.0
-
-
-def pytest_approx(value: float) -> float:
-    import pytest
-
-    return pytest.approx(value)  # type: ignore[no-any-return]

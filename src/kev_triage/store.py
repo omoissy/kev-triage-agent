@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
 
 import duckdb
 
@@ -93,19 +92,21 @@ CREATE TABLE findings (
 """
 
 
-def connect(path: str | Path) -> Any:
+def connect(path: str | Path) -> duckdb.DuckDBPyConnection:
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
     return duckdb.connect(str(path))
 
 
-def _reset(con: Any) -> None:
+def _reset(con: duckdb.DuckDBPyConnection) -> None:
     for name in ("findings", "nvd", "epss", "kev", "assets", "meta"):
         con.execute(f"DROP TABLE IF EXISTS {name}")
     con.execute(SCHEMA)
 
 
-def write_run(con: Any, catalog: Catalog, findings: list[Finding], model_name: str) -> None:
+def write_run(
+    con: duckdb.DuckDBPyConnection, catalog: Catalog, findings: list[Finding], model_name: str
+) -> None:
     """Replace the database contents with this catalog and these findings."""
     _reset(con)
     con.execute(
@@ -213,7 +214,9 @@ def write_run(con: Any, catalog: Catalog, findings: list[Finding], model_name: s
         )
 
 
-def rows(con: Any, sql: str, params: list[object] | None = None) -> list[dict[str, object]]:
+def rows(
+    con: duckdb.DuckDBPyConnection, sql: str, params: list[object] | None = None
+) -> list[dict[str, object]]:
     cursor = con.execute(sql, params or [])
     columns = [item[0] for item in cursor.description]
     return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]

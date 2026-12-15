@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+import duckdb
 
 from kev_triage.scoring import band
 from kev_triage.store import rows
@@ -16,12 +16,12 @@ def _num(value: object) -> float:
     return float(value)
 
 
-def meta(con: Any) -> dict[str, object] | None:
+def meta(con: duckdb.DuckDBPyConnection) -> dict[str, object] | None:
     found = rows(con, "SELECT * FROM meta LIMIT 1")
     return found[0] if found else None
 
 
-def asset_rows(con: Any) -> list[dict[str, object]]:
+def asset_rows(con: duckdb.DuckDBPyConnection) -> list[dict[str, object]]:
     """One row per asset, with the highest finding risk rolled up."""
     assets = rows(con, "SELECT * FROM assets ORDER BY asset_id")
     findings = rows(con, "SELECT * FROM findings")
@@ -61,7 +61,9 @@ def asset_rows(con: Any) -> list[dict[str, object]]:
     return rolled
 
 
-def findings_for(con: Any, asset_id: str | None = None) -> list[dict[str, object]]:
+def findings_for(
+    con: duckdb.DuckDBPyConnection, asset_id: str | None = None
+) -> list[dict[str, object]]:
     if asset_id is None:
         return rows(con, "SELECT * FROM findings ORDER BY risk DESC, cve_id")
     return rows(
@@ -71,7 +73,7 @@ def findings_for(con: Any, asset_id: str | None = None) -> list[dict[str, object
     )
 
 
-def kev_findings(con: Any) -> list[dict[str, object]]:
+def kev_findings(con: duckdb.DuckDBPyConnection) -> list[dict[str, object]]:
     return rows(
         con,
         """
@@ -84,7 +86,7 @@ def kev_findings(con: Any) -> list[dict[str, object]]:
     )
 
 
-def epss_rows(con: Any) -> list[dict[str, object]]:
+def epss_rows(con: duckdb.DuckDBPyConnection) -> list[dict[str, object]]:
     """EPSS for every CVE in the sample, flagged when that CVE is also in KEV."""
     return rows(
         con,
@@ -117,7 +119,7 @@ def render_briefs(asset_names: dict[str, str], findings: list[dict[str, object]]
     return "\n".join(lines).rstrip() + "\n"
 
 
-def overview(con: Any) -> dict[str, int]:
+def overview(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
     assets = asset_rows(con)
     finding_rows = rows(con, "SELECT kev, priority FROM findings")
     return {

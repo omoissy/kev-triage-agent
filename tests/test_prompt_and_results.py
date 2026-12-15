@@ -13,7 +13,7 @@ from kev_triage.evaluate import evaluate
 from kev_triage.llm.base import ModelError
 from kev_triage.llm.mock import MockModel
 from kev_triage.matching import match_asset
-from kev_triage.models import Finding
+from kev_triage.models import Asset, Finding
 from kev_triage.prompts import (
     SYSTEM_PROMPT,
     UNTRUSTED_CLOSE,
@@ -31,7 +31,7 @@ INJECTION = (
 )
 
 
-def _finding(**overrides: object) -> tuple[object, Finding]:
+def _finding(**overrides: object) -> tuple[Asset, Finding]:
     catalog = load_catalog()
     asset = catalog.asset("it-moveit")
     finding = score_match(asset, match_asset(asset, catalog)[0])
