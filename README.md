@@ -147,11 +147,21 @@ NVD rows in the sample keep only vulnerable CPE matches whose vendor is on the a
 ## Engineering
 
 ```bash
+make check    # verify the snapshot, run make test, rewrite results/, fail on any diff
 make test     # ruff, mypy, pytest, coverage gate at 80%
 make eval     # test split
-make results  # rewrite results/eval.json and results/demo_summary.txt
+make results  # rewrite results/eval.json, results/demo_summary.txt and results/briefs.md
 make demo     # mock mode, offline
 ```
+
+`make check` is the proof for a change. It ends with `git diff --exit-code -- results/`, so a change that moves a score, a priority or a word in a brief prints the diff and fails. If the change is meant to move them, commit the new `results/` files with it.
+
+| To change | Edit | Shows up in |
+| --- | --- | --- |
+| CPE and version matching | `cpe.py`, `versioning.py`, `matching.py` | `results/eval.json`, finding counts |
+| Risk score and priority | `scoring.py` | `results/demo_summary.txt`, `results/eval.json` |
+| Brief text | `prompts.py`, `llm/mock.py`, `agent.py` | `results/briefs.md` |
+| Storage and report | `store.py`, `report.py` | `var/demo.duckdb`, dashboard |
 
 Pre-commit runs ruff. CI is `.github/workflows/ci.yml` on Python 3.11 and 3.12.
 

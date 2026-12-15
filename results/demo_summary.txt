@@ -4,4 +4,4 @@ findings 51
 priority critical 36 high 10 medium 5 low 0
 fallbacks 0
 database var/demo.duckdb
-briefs   var/demo/briefs.md
+briefs   results/briefs.md

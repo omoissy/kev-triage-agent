@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := src
 
-.PHONY: install lint test eval demo dashboard verify quickstart results
+.PHONY: install lint test eval demo dashboard verify quickstart results check
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -30,4 +30,7 @@ quickstart: install demo
 
 results:
 	KEV_TRIAGE_MODEL=mock $(PYTHON) -m kev_triage eval --split all --write results/eval.json > /dev/null
-	KEV_TRIAGE_MODEL=mock $(PYTHON) -m kev_triage demo --model mock > results/demo_summary.txt
+	KEV_TRIAGE_MODEL=mock $(PYTHON) -m kev_triage demo --model mock --briefs results/briefs.md > results/demo_summary.txt
+
+check: verify test results
+	git diff --exit-code -- results/

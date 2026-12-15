@@ -112,4 +112,6 @@ def test_committed_demo_summary_matches_a_fresh_run(tmp_path: Path) -> None:
     assert committed[:5] == fresh[:5]
     assert "findings 51" in committed
     assert "fallbacks 0" in committed
+    committed_briefs = (ROOT / "results" / "briefs.md").read_bytes()
+    assert (tmp_path / "briefs.md").read_bytes() == committed_briefs
     assert "priority critical 36 high 10 medium 5 low 0" in committed
