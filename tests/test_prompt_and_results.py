@@ -109,6 +109,7 @@ def test_committed_demo_summary_matches_a_fresh_run(tmp_path: Path) -> None:
         )
     assert code == 0
     fresh = out.getvalue().splitlines()
-    assert committed[:4] == fresh[:4]
+    assert committed[:5] == fresh[:5]
     assert "findings 51" in committed
+    assert "fallbacks 0" in committed
     assert "priority critical 36 high 10 medium 5 low 0" in committed

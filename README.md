@@ -84,6 +84,8 @@ export KEV_TRIAGE_OLLAMA_HOST=http://127.0.0.1:11434
 kev-triage run
 ```
 
+If the model call fails, each brief falls back to the mock template and the finding records `mock (fallback from ...)`. `kev-triage run` prints a `fallbacks N` line and exits 1 when N is above 0, so a run that never reached the model is not mistaken for one that did. Pass `--allow-fallback` to accept template briefs.
+
 Bedrock uses `anthropic.claude-3-5-haiku-20241022-v1:0` in `us-east-1`. The id has to be enabled on the account. Override it with `KEV_TRIAGE_BEDROCK_MODEL`. The adapter speaks the Anthropic Messages schema; another provider needs its own adapter. Install the client with `pip install 'kev-triage-agent[aws]'`.
 
 ## Evaluation

@@ -36,6 +36,11 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--model", default=None, help="mock, ollama, or bedrock")
     run.add_argument("--out", default="var/triage.duckdb")
     run.add_argument("--briefs", default="var/triage/briefs.md")
+    run.add_argument(
+        "--allow-fallback",
+        action="store_true",
+        help="Exit 0 even when the model failed and briefs fell back to the mock template",
+    )
     run.set_defaults(func=cmd_run)
 
     ev = sub.add_parser("eval", help="Score the hand-labeled dev or test split")
@@ -55,7 +60,7 @@ def cmd_verify(_args: argparse.Namespace) -> int:
     return 0
 
 
-def _run(model_name: str | None, out: str, briefs: str) -> int:
+def _run(model_name: str | None, out: str, briefs: str, *, allow_fallback: bool = False) -> int:
     catalog = load_catalog()
     model = load_model(model_name)
     findings = run_triage(catalog, model)
@@ -74,6 +79,7 @@ def _run(model_name: str | None, out: str, briefs: str) -> int:
     counts = {"critical": 0, "high": 0, "medium": 0, "low": 0}
     for finding in findings:
         counts[finding.priority] += 1
+    fallbacks = sum(1 for finding in findings if finding.model != model.name)
     print(f"model    {model.name}")
     print(f"assets   {len(catalog.assets)}")
     print(f"findings {len(findings)}")
@@ -82,8 +88,16 @@ def _run(model_name: str | None, out: str, briefs: str) -> int:
         f"critical {counts['critical']} high {counts['high']} "
         f"medium {counts['medium']} low {counts['low']}"
     )
+    print(f"fallbacks {fallbacks}")
     print(f"database {path}")
     print(f"briefs   {brief_path}")
+    if fallbacks and not allow_fallback:
+        print(
+            f"error: {fallbacks} of {len(findings)} briefs fell back to the mock template "
+            f"because {model.name} failed. Pass --allow-fallback to accept them.",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
@@ -92,7 +106,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    return _run(args.model, args.out, args.briefs)
+    return _run(args.model, args.out, args.briefs, allow_fallback=args.allow_fallback)
 
 
 def cmd_eval(args: argparse.Namespace) -> int:
